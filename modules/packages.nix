@@ -9,11 +9,6 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.17" ];
 
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-  };
-
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
@@ -45,13 +40,8 @@
     gparted
     xarchiver
     file-roller
-
-    # appimage
-    (appimage-run.override {
-      extraPkgs = pkgs: [
-        pkgs.libxshmfence
-      ];
-    })
+    rar
+    unrar
 
     # hardware / desktop utilities
     lm_sensors

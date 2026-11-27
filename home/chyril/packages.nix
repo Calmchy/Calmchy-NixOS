@@ -18,5 +18,6 @@
     ppsspp-sdl
     pcsx2
     eden
+    ryubing
   ];
 }

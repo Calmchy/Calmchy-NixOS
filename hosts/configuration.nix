@@ -12,7 +12,7 @@
       ../modules/kitty.nix
       ../modules/flatpak.nix
       ../modules/usbguard.nix
-      ../modules/ciscoPacketTracer.nix
+      ../modules/appimage.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:
@@ -173,6 +173,7 @@
   users.users.chyril = {
     isNormalUser = true;
     description = "Game";
+    shell = pkgs.fish;
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "shared" "input" "plugdev" ];
   };
 
