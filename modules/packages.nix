@@ -48,6 +48,9 @@
     xdotool
     atril
 
+    # compilers / interpreters
+    jdk25
+
     # text editor
     vim
     micro

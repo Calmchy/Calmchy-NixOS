@@ -31,6 +31,18 @@ let
     ];
   };
 
+    # Official prebuilt binary: nixpkgs' dwarfs fails to compile on this system
+  dwarfs-bin =
+    let
+      src = pkgs.fetchurl {
+        url = "https://github.com/mhx/dwarfs/releases/download/v0.15.8/dwarfs-universal-0.15.8-Linux-x86_64";
+        hash = "sha256-DtZt+C+btmccH4mEBP9NV8JjRgB41G26yO+52O7Ccbc=";
+      };
+    in
+    pkgs.runCommand "dwarfs-bin-0.15.8" { } ''
+      install -Dm755 ${src} $out/bin/dwarfsextract
+    '';
+
   wrapper = pkgs.writeShellScriptBin "appimage-run" ''
     set -euo pipefail
 
@@ -39,7 +51,7 @@ let
     PATH=${lib.makeBinPath (with pkgs; [
       binutils-unwrapped
       coreutils
-      dwarfs
+      dwarfs-bin
       gawk
       squashfs-tools
     ])}
