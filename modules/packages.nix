@@ -7,7 +7,7 @@
 
 {
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.17" ];
+  nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.18" ];
 
   programs.fish = {
     enable = true;
@@ -71,6 +71,7 @@
     flatpak
     gnome-software
     telegram-desktop
+    veracrypt
     # rufin
     # figma-linux
 

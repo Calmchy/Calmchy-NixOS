@@ -41,11 +41,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794278858,
-        "narHash": "sha256-rkrJwLgLSHBnXfgoSKIDa+2LLGdTqynsV3GAxOTGhUU=",
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
         "ref": "refs/heads/master",
-        "rev": "82ce401aa350502897c3f2e85f384d61cd3b0b6d",
-        "revCount": 7602,
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "revCount": 7646,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager"
       },
@@ -72,6 +72,24 @@
         "owner": "xddxdd",
         "ref": "release",
         "repo": "nix-cachyos-kernel",
+        "type": "github"
+      }
+    },
+    "nix-fdm": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1791717381,
+        "narHash": "sha256-5QHoCCbL0S9XJXHislFVJJbKViEC/ucdQlUeviDUAN8=",
+        "owner": "kreutzi",
+        "repo": "nix-FDM",
+        "rev": "cf3e055309958b3067bb10825af728beed0da5f8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kreutzi",
+        "repo": "nix-FDM",
         "type": "github"
       }
     },
@@ -108,11 +126,27 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1787360063,
-        "narHash": "sha256-dt4WdcvsA8/RCe+VZZwqU0X+XMM3wBbGCWA0/sFWzGo=",
+        "lastModified": 1789149629,
+        "narHash": "sha256-H6GwaZzZf+4npqv0tph94w9tZddSjFjmQrVsW0z78uk=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "eaad089433ca2bb662274377d33df3d0e51ef28b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
         "ref": "nixos-unstable",
-        "rev": "2c423e03bbafcff28bfadc6781a4a8257f205cb5",
-        "revCount": 1059570,
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "ref": "nixos-unstable",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "revCount": 1131287,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
       },
@@ -126,7 +160,8 @@
       "inputs": {
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
-        "nixpkgs": "nixpkgs_2"
+        "nix-fdm": "nix-fdm",
+        "nixpkgs": "nixpkgs_3"
       }
     }
   },

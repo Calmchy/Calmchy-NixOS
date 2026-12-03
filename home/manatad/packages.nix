@@ -56,7 +56,6 @@
 
     # Apps
     # handbrake
-    veracrypt
     # libreoffice
     # kdePackages.kdenlive
     # gajim
