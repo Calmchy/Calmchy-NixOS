@@ -27,8 +27,16 @@
           boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
 
           environment.systemPackages = [
-              nix-fdm.packages.${pkgs.system}.default
-            ];
+            # FDM's download URL is an unversioned "latest" file, so the hash pinned
+            # in nix-FDM goes stale on each release. Override it here; on the next
+            # mismatch, paste the "got:" value below.
+            (nix-fdm.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+              src = pkgs.fetchurl {
+                inherit (old.src) url;
+                hash = "sha256-XLFyp12RtIuDC1JO/sojFXk0WJX833bVesaocwi9CDI=";
+              };
+            }))
+          ];
         })
 
         home-manager.nixosModules.home-manager
