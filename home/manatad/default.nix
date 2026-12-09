@@ -7,12 +7,15 @@
     ./ciscoPacketTracer.nix
     ./xfce.nix
     ./flatpak.nix
+    ./claude-code.nix
   ];
 
   home = {
     username = "manatad";
     homeDirectory = "/home/manatad";
     stateVersion = "26.05";
+
+    sessionPath = [ "$HOME/.local/bin" ];   # <-- add this (fcc-*, headroom, rtk live here)
 
     sessionVariables = {
       ANDROID_HOME = "/home/manatad/Android/Sdk";

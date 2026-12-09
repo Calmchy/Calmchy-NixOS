@@ -13,6 +13,7 @@
       ../modules/flatpak.nix
       ../modules/usbguard.nix
       ../modules/appimage.nix
+      ../modules/nix-ld.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:
