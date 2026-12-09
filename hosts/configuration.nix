@@ -107,7 +107,7 @@
 
   programs.dconf.enable = true;
 
-    programs.gamemode.enable = true;
+  programs.gamemode.enable = true;
 
   services.dbus.enable = true;
 
@@ -226,6 +226,11 @@
     allowedTCPPorts = [
       57891
     ];
+  };
+
+  programs.winbox = {
+    enable = true;
+    openFirewall = true;
   };
 
   # This value determines the NixOS release from which the default
