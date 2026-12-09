@@ -3,7 +3,7 @@
 let
   # Flatpaks installed system-wide for every user (dev + gaming)
   globalApps = [
-    "org.freedownloadmanager.Manager"
+    # "org.freedownloadmanager.Manager"
   ];
 in
 {
