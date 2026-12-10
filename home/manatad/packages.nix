@@ -65,7 +65,7 @@
     # multi-agent tooling
     tmux
     zellij
-    xsv
+    qsv
     jq
     fx
   ];
