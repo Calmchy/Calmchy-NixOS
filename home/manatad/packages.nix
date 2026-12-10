@@ -61,5 +61,12 @@
     # gajim
     # gimp
     ventoy-full-gtk
+
+    # multi-agent tooling
+    tmux
+    zellij
+    xsv
+    jq
+    fx
   ];
 }
