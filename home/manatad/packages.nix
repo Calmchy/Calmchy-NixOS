@@ -11,6 +11,9 @@
     # android
     android-tools
 
+    # clipboard (lets Claude Code paste screenshots)
+    xclip
+
     # compilers / interpreters
     jdk25
     (lib.lowPrio jdk8)   # lowPrio: jdk25 wins the shared files (java, javac, keytool...)
