@@ -9,6 +9,7 @@
     ./flatpak.nix
     ./claude-code.nix
     ./antigravity.nix
+    ./opencode.nix
   ];
 
   home = {
