@@ -10,11 +10,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-cachyos-kernel, nix-fdm, ... }: {
+  outputs = { self, nixpkgs, home-manager, nix-cachyos-kernel, nix-fdm, antigravity-nix, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -45,6 +50,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "bak";
+            extraSpecialArgs = { inherit inputs; };
 
             users = {
               manatad = import ./home/manatad;  # developer, XFCE

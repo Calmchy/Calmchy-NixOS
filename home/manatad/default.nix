@@ -8,6 +8,7 @@
     ./xfce.nix
     ./flatpak.nix
     ./claude-code.nix
+    ./antigravity.nix
   ];
 
   home = {
