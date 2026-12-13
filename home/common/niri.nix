@@ -6,7 +6,6 @@
 
 {
   home.packages = with pkgs; [
-    thunar               # Mod+E
     xwayland-satellite   # autostart: X11 apps under niri
     capitaine-cursors    # cursor theme set in misc.kdl
     brightnessctl

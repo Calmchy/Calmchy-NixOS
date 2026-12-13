@@ -10,6 +10,8 @@
     ./claude-code.nix
     ./antigravity.nix
     ./opencode.nix
+    ../common/niri.nix
+    ../common/noctalia.nix
   ];
 
   home = {

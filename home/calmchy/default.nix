@@ -1,9 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
-    ./niri.nix
-    ./noctalia.nix
+    ./packages.nix
+    ../common/niri.nix
+    ../common/noctalia.nix
   ];
 
   home = {
@@ -11,6 +12,8 @@
     homeDirectory = "/home/calmchy";
     stateVersion = "26.05";
   };
+
+  home.packages = [ pkgs.thunar ];   # Mod+E in niri
 
   home.shellAliases = {
     update = "cd /home/shared/Calmchy-NixOS && git pull origin dev && sudo nixos-rebuild switch --flake .#nixos";
