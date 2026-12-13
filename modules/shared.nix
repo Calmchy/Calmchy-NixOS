@@ -5,6 +5,7 @@
   users.groups.shared = { };
   users.users.manatad.extraGroups = [ "shared" ];
   users.users.chyril.extraGroups = [ "shared" ];
+  users.users.calmchy.extraGroups = [ "shared" ];
 
   # setgid (2) so everything created inside keeps the "shared" group.
   systemd.tmpfiles.rules = [

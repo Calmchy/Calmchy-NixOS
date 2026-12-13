@@ -14,6 +14,7 @@
       ../modules/usbguard.nix
       ../modules/appimage.nix
       ../modules/nix-ld.nix
+      ../modules/niri.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:
@@ -178,9 +179,17 @@
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "shared" "input" "plugdev" ];
   };
 
+  # Main user — niri + Noctalia shell (set a password after the first rebuild: sudo passwd calmchy)
+  users.users.calmchy = {
+    isNormalUser = true;
+    description = "Calmchy";
+    shell = pkgs.fish;
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "input" "plugdev" "shared" ];
+  };
+
   # Create shared group for config access
   users.groups.shared = {
-    members = [ "manatad" "chyril" ];
+    members = [ "manatad" "chyril" "calmchy" ];
   };
 
   # Shared config directory with correct permissions

@@ -15,6 +15,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Noctalia's Quickshell fork. Deliberately NOT following our nixpkgs: it doesn't
+    # compile against Qt 6.12, so it builds with its own pinned nixpkgs instead.
+    noctalia-qs.url = "github:noctalia-dev/noctalia-qs";
+
+    # Noctalia shell, Quickshell edition (matches the `qs -c noctalia-shell` niri config).
+    # Pinned to the v4 tag: upstream main is now a native rewrite with a different IPC/config.
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell/v4.7.6";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.noctalia-qs.follows = "noctalia-qs";
+    };
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
@@ -55,6 +67,7 @@
             users = {
               manatad = import ./home/manatad;  # developer, XFCE
               chyril = import ./home/chyril;    # gamer, LXQt
+              calmchy = import ./home/calmchy;  # main, niri + noctalia shell
             };
           };
         }
