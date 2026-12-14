@@ -43,6 +43,10 @@
     file-roller
     rar
     unrar
+    smartmontools
+    util-linux
+    nvme-cli
+
 
     # hardware / desktop utilities
     lm_sensors
