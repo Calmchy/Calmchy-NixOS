@@ -15,6 +15,7 @@
       ../modules/appimage.nix
       ../modules/nix-ld.nix
       ../modules/niri.nix
+      ../modules/drive-health.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:
