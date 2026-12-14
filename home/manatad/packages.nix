@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     # IDE / editors
+    arduino
     godot_4
     vscodium
     # netbeans

@@ -73,7 +73,7 @@
     gnome-software
     telegram-desktop
     veracrypt
-    # rufin
+    rufin
     # figma-linux
 
     # misc
