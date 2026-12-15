@@ -31,6 +31,7 @@
       numpy
       pandas
       matplotlib
+      pillow
     ]))
 
     # database
@@ -65,6 +66,7 @@
     # gajim
     # gimp
     ventoy-full-gtk
+    libresprite
 
     # multi-agent tooling
     tmux
