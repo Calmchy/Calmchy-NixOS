@@ -12,6 +12,7 @@
     ./opencode.nix
     ../common/niri.nix
     ../common/noctalia.nix
+    ../common/mpd.nix
   ];
 
   home = {
