@@ -30,7 +30,7 @@ let
       exit 1
     fi
 
-    export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+    export ANTHROPIC_BASE_URL="http://127.0.0.1:8082/"
     export ANTHROPIC_AUTH_TOKEN="$OPENROUTER_API_KEY"
     export ANTHROPIC_API_KEY=""
 

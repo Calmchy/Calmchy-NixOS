@@ -52,6 +52,10 @@
     lm_sensors
     xdotool
     atril
+    wl-mirror
+    awww
+    ffmpeg
+    brightnessctl
 
     # compilers / interpreters
     jdk25
@@ -78,6 +82,7 @@
     telegram-desktop
     veracrypt
     rufin
+    rmpc
     # figma-linux
 
     # misc
