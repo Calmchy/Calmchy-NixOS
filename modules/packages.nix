@@ -83,6 +83,7 @@
     veracrypt
     rufin
     rmpc
+    kdePackages.okular
     # figma-linux
 
     # misc
