@@ -6,7 +6,7 @@ in
 {
   home.packages = with agPkgs; [
     google-antigravity
-    google-antigravity-ide
+    # google-antigravity-ide
     google-antigravity-cli
   ];
 }
