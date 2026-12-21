@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "driftwm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797580471,
+        "narHash": "sha256-Eaoe/dQIuW4cD4XN3dWqnVxjXCMjtoDoYw7UwwJdX4E=",
+        "owner": "malbiruk",
+        "repo": "driftwm",
+        "rev": "0dab95185f29957d110768ce621236cade4e5e27",
+        "type": "github"
+      },
+      "original": {
+        "owner": "malbiruk",
+        "repo": "driftwm",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -218,6 +238,7 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "driftwm": "driftwm",
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-fdm": "nix-fdm",

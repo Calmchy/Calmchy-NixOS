@@ -4,6 +4,7 @@
   imports = [
     ./packages.nix
     ../common/niri.nix
+    ../common/driftwm.nix
     ../common/noctalia.nix
   ];
 

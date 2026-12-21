@@ -11,6 +11,7 @@
     ./antigravity.nix
     ./opencode.nix
     ../common/niri.nix
+    ../common/driftwm.nix
     ../common/noctalia.nix
     ../common/mpd.nix
     ../common/fdm.nix

@@ -15,6 +15,7 @@
       ../modules/appimage.nix
       ../modules/nix-ld.nix
       ../modules/niri.nix
+      ../modules/driftwm.nix
       ../modules/drive-health.nix
       ../modules/hotspot.nix
     ];

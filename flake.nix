@@ -22,6 +22,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # driftwm: infinite-canvas Wayland compositor. Follows our nixpkgs so it shares
+    # glibc with the system Mesa driver (its own docs recommend this).
+    driftwm = {
+      url = "github:malbiruk/driftwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
@@ -29,6 +36,7 @@
   outputs = { self, nixpkgs, home-manager, nix-cachyos-kernel, nix-fdm, antigravity-nix, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
       modules = [
         ./hosts/configuration.nix
         ./hosts/hardware-configuration.nix
@@ -62,7 +70,7 @@
             users = {
               manatad = import ./home/manatad;  # developer, XFCE
               chyril = import ./home/chyril;    # gamer, LXQt
-              calmchy = import ./home/calmchy;  # main, niri + noctalia shell
+              calmchy = import ./home/calmchy;  # main, niri/driftwm + noctalia shell
             };
           };
         }
