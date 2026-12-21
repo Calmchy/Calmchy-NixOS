@@ -18,6 +18,7 @@
       ../modules/driftwm.nix
       ../modules/drive-health.nix
       ../modules/hotspot.nix
+      ../modules/twindesk.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:

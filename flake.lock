@@ -243,7 +243,8 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-fdm": "nix-fdm",
         "nixpkgs": "nixpkgs_3",
-        "noctalia": "noctalia"
+        "noctalia": "noctalia",
+        "twindesk": "twindesk"
       }
     },
     "systems": {
@@ -258,6 +259,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "twindesk": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797742492,
+        "narHash": "sha256-YeubISIbJcPlxW38cA6mdmmkWRFhPHdKJzvS7Bxiqqk=",
+        "owner": "InukaAsith",
+        "repo": "TwinDesk",
+        "rev": "100434394f6740c200fc1f88b385e0f10cad5e7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "InukaAsith",
+        "repo": "TwinDesk",
         "type": "github"
       }
     }

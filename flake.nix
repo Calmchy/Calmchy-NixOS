@@ -29,6 +29,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # TwinDesk: share mouse/keyboard/clipboard/files/screens between computers.
+    # Ships its own NixOS module (firewall ports, setgid input wrapper, etc).
+    twindesk = {
+      url = "github:InukaAsith/TwinDesk";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
@@ -40,6 +47,7 @@
       modules = [
         ./hosts/configuration.nix
         ./hosts/hardware-configuration.nix
+        inputs.twindesk.nixosModules.default
 
         # CachyOS kernel overlay: pinned nixpkgs so the binary cache matches
         ({ pkgs, ... }: {
