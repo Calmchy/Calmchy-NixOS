@@ -36,6 +36,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    umbriel.url = "github:noctalia-dev/umbriel";
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
@@ -48,6 +50,7 @@
         ./hosts/configuration.nix
         ./hosts/hardware-configuration.nix
         inputs.twindesk.nixosModules.default
+        inputs.umbriel.nixosModules.default
 
         # CachyOS kernel overlay: pinned nixpkgs so the binary cache matches
         ({ pkgs, ... }: {

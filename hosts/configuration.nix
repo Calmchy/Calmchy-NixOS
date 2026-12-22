@@ -19,6 +19,7 @@
       ../modules/drive-health.nix
       ../modules/hotspot.nix
       ../modules/twindesk.nix
+      ../modules/umbriel.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:

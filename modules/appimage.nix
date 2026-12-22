@@ -2,9 +2,9 @@
 
 # appimage-run for the whole system (also the binfmt handler for ./Foo.AppImage).
 #
-# appimage-run can only unpack SquashFS. Some AppImages (e.g. Eden) use DwarFS
-# and fail with "Can't find a valid SQUASHFS superblock", so the wrapper below
-# unpacks those itself and passes everything else to appimage-run unchanged.
+# appimage-run can only unpack SquashFS. Some AppImages (e.g. Eden, OpenTubeX) use
+# DwarFS and fail or extract a dummy payload, so the wrapper below unpacks those
+# itself and passes everything else to appimage-run unchanged.
 #
 # The `pt` launcher for Cisco Packet Tracer is in home/manatad/ciscoPacketTracer.nix
 
@@ -31,7 +31,7 @@ let
     ];
   };
 
-    # Official prebuilt binary: nixpkgs' dwarfs fails to compile on this system
+  # Official prebuilt binary: nixpkgs' dwarfs fails to compile on this system
   dwarfs-bin =
     let
       src = pkgs.fetchurl {
@@ -53,6 +53,7 @@ let
       coreutils
       dwarfs-bin
       gawk
+      gnugrep
       squashfs-tools
     ])}
 
@@ -69,13 +70,10 @@ let
     magic=$(od -An -tx1 -j8 -N3 "$img" | tr -d ' \n')
     if [ "$magic" != "414902" ]; then passthrough "$@"; fi
 
-    # The filesystem starts where the ELF runtime ends
-    offset=$(LC_ALL=C readelf -h "$img" | awk -F: '
-      /Start of section headers/  { off = $2 + 0 }
-      /Size of section headers/   { size = $2 + 0 }
-      /Number of section headers/ { num = $2 + 0 }
-      END { print off + size * num }')
-    if unsquashfs -s -o "$offset" "$img" >/dev/null 2>&1; then passthrough "$@"; fi
+    # A real DwarFS image contains the "DWARFS" header. Don't trust a SquashFS
+    # probe: newer runtimes embed a dummy SquashFS in DwarFS AppImages, which
+    # made the old unsquashfs check pass and extract only a placeholder file.
+    if ! LC_ALL=C grep -aqm1 'DWARFS' "$img"; then passthrough "$@"; fi
 
     shift
     hash=$(sha256sum "$img" | cut -d' ' -f1)

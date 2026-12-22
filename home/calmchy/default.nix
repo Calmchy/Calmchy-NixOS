@@ -6,6 +6,7 @@
     ../common/niri.nix
     ../common/driftwm.nix
     ../common/noctalia.nix
+    ../common/umbriel.nix
   ];
 
   home = {

@@ -26,6 +26,7 @@
 
     # Python and Jupyter Notebook
     (python3.withPackages (ps: with ps; [
+      tomlkit
       jupyter
       notebook
       numpy

@@ -14,12 +14,5 @@
 
   wayland.windowManager.driftwm = {
     enable = true;
-
-    settings = {
-      # Same shell as the niri session.
-      autostart = [ "noctalia" ];
-
-      xwayland.enabled = true;
-    };
   };
 }
