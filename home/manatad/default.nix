@@ -7,6 +7,15 @@
     ./ciscoPacketTracer.nix
     ./xfce.nix
     ./flatpak.nix
+    ./claude-code.nix
+    ./antigravity.nix
+    ./opencode.nix
+    # ../common/niri.nix # replace by umbriel
+    ../common/umbriel.nix
+    ../common/driftwm.nix
+    ../common/noctalia.nix
+    ../common/mpd.nix
+    ../common/fdm.nix
   ];
 
   home = {
@@ -14,10 +23,12 @@
     homeDirectory = "/home/manatad";
     stateVersion = "26.05";
 
+    sessionPath = [ "$HOME/.local/bin" ];   # <-- add this (fcc-*, headroom, rtk live here)
+
     sessionVariables = {
       ANDROID_HOME = "/home/manatad/Android/Sdk";
       ANDROID_SDK_ROOT = "/home/manatad/Android/Sdk";
-      CHROME_EXECUTABLE = "${pkgs.brave}/bin/brave";  # carried over unchanged from hosts/configuration.nix
+      CHROME_EXECUTABLE = "${pkgs.librewolf}/bin/librewolf";  # carried over unchanged from hosts/configuration.nix
     };
   };
 

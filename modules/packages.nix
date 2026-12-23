@@ -7,16 +7,12 @@
 
 {
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.17" ];
-
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-  };
+  nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.18" ];
 
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
+      fish_add_path -g $HOME/.local/bin
       oh-my-posh init fish --config $HOME/.poshthemes/if_tea.omp.json | source
       set -g fish_greeting ""
     '';
@@ -45,18 +41,24 @@
     gparted
     xarchiver
     file-roller
+    rar
+    unrar
+    smartmontools
+    util-linux
+    nvme-cli
 
-    # appimage
-    (appimage-run.override {
-      extraPkgs = pkgs: [
-        pkgs.libxshmfence
-      ];
-    })
 
     # hardware / desktop utilities
     lm_sensors
     xdotool
     atril
+    wl-mirror
+    awww
+    ffmpeg
+    brightnessctl
+
+    # compilers / interpreters
+    jdk25
 
     # text editor
     vim
@@ -78,7 +80,10 @@
     flatpak
     gnome-software
     telegram-desktop
-    # rufin
+    veracrypt
+    rufin
+    rmpc
+    kdePackages.okular
     # figma-linux
 
     # misc

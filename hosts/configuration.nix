@@ -12,17 +12,24 @@
       ../modules/kitty.nix
       ../modules/flatpak.nix
       ../modules/usbguard.nix
-      ../modules/ciscoPacketTracer.nix
+      ../modules/appimage.nix
+      ../modules/nix-ld.nix
+      # ../modules/niri.nix # replace by umbriel
+      ../modules/driftwm.nix
+      ../modules/drive-health.nix
+      ../modules/hotspot.nix
+      ../modules/twindesk.nix
+      ../modules/umbriel.nix
     ];
 
   # UEFI (physical machine) — uncomment this block:
-  boot.loader.grub = {
-    enable = true;
-    device = "nodev";
-    efiSupport = true;
-    useOSProber = true;
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
+  # boot.loader.grub = {
+  #   enable = true;
+  #   device = "nodev";
+  #   efiSupport = true;
+  #   useOSProber = true;
+  # };
+  # boot.loader.efi.canTouchEfiVariables = true;
 
   # BIOS/Legacy (VMs, older hardware) — uncomment this block:
   # boot.loader.grub = {
@@ -33,8 +40,8 @@
   # };
 
   # systemd-boot (UEFI only, simpler/faster) — uncomment this block:
-  # boot.loader.systemd-boot.enable = true;
-  # boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
   # boot.kernelPackages = pkgs.linuxPackages_cachyos;
 
@@ -107,7 +114,7 @@
 
   programs.dconf.enable = true;
 
-    programs.gamemode.enable = true;
+  programs.gamemode.enable = true;
 
   services.dbus.enable = true;
 
@@ -173,12 +180,21 @@
   users.users.chyril = {
     isNormalUser = true;
     description = "Game";
+    shell = pkgs.fish;
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "shared" "input" "plugdev" ];
+  };
+
+  # Main user — niri + Noctalia shell (set a password after the first rebuild: sudo passwd calmchy)
+  users.users.calmchy = {
+    isNormalUser = true;
+    description = "Calmchy";
+    shell = pkgs.fish;
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "input" "plugdev" "shared" ];
   };
 
   # Create shared group for config access
   users.groups.shared = {
-    members = [ "manatad" "chyril" ];
+    members = [ "manatad" "chyril" "calmchy" ];
   };
 
   # Shared config directory with correct permissions
@@ -225,6 +241,11 @@
     allowedTCPPorts = [
       57891
     ];
+  };
+
+  programs.winbox = {
+    enable = true;
+    openFirewall = true;
   };
 
   # This value determines the NixOS release from which the default

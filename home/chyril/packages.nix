@@ -10,6 +10,10 @@
 
     gamescope
 
+    # Windows programs outside Lutris
+    wineWow64Packages.stagingFull
+    winetricks
+
     cemu
     azahar
     melonds
@@ -18,5 +22,7 @@
     ppsspp-sdl
     pcsx2
     eden
+    ryubing
+    nestopia-ue
   ];
 }

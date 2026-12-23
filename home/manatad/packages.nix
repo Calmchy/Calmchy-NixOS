@@ -3,13 +3,17 @@
 {
   home.packages = with pkgs; [
     # IDE / editors
-    godot_4
+    arduino
+    # godot_4
     vscodium
-    netbeans
+    # netbeans
     android-studio
 
     # android
-    android-tools
+    # android-tools
+
+    # clipboard (lets Claude Code paste screenshots)
+    xclip
 
     # compilers / interpreters
     jdk25
@@ -22,11 +26,13 @@
 
     # Python and Jupyter Notebook
     (python3.withPackages (ps: with ps; [
+      tomlkit
       jupyter
       notebook
       numpy
       pandas
       matplotlib
+      pillow
     ]))
 
     # database
@@ -55,12 +61,19 @@
     tigervnc
 
     # Apps
-    handbrake
-    veracrypt
-    libreoffice
-    kdePackages.kdenlive
-    gajim
-    gimp
+    # handbrake
+    # libreoffice
+    # kdePackages.kdenlive
+    # gajim
+    # gimp
     ventoy-full-gtk
+    libresprite
+
+    # multi-agent tooling
+    tmux
+    zellij
+    qsv
+    jq
+    fx
   ];
 }
