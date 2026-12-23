@@ -56,6 +56,9 @@
     awww
     ffmpeg
     brightnessctl
+    capitaine-cursors    # cursor theme set in misc.kdl
+    brightnessctl
+    mpvpaper             # GPU-decoded live wallpaper backend
 
     # compilers / interpreters
     jdk25
