@@ -79,9 +79,9 @@
             extraSpecialArgs = { inherit inputs; };
 
             users = {
-              manatad = import ./home/manatad;  # developer, XFCE
+              manatad = import ./home/manatad;  # developer, XFCE,Umbriel & DriftWM with Noctalia
               chyril = import ./home/chyril;    # gamer, LXQt
-              calmchy = import ./home/calmchy;  # main, niri/driftwm + noctalia shell
+              calmchy = import ./home/calmchy;  # tester, testing new setup like DE/WM
             };
           };
         }
