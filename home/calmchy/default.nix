@@ -3,7 +3,7 @@
 {
   imports = [
     ./packages.nix
-    ../common/niri.nix
+    # ../common/niri.nix # replace by umbriel
     ../common/driftwm.nix
     ../common/noctalia.nix
     ../common/umbriel.nix

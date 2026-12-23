@@ -14,7 +14,7 @@
       ../modules/usbguard.nix
       ../modules/appimage.nix
       ../modules/nix-ld.nix
-      ../modules/niri.nix
+      # ../modules/niri.nix # replace by umbriel
       ../modules/driftwm.nix
       ../modules/drive-health.nix
       ../modules/hotspot.nix

@@ -10,7 +10,7 @@
     ./claude-code.nix
     ./antigravity.nix
     ./opencode.nix
-    ../common/niri.nix
+    # ../common/niri.nix # replace by umbriel
     ../common/umbriel.nix
     ../common/driftwm.nix
     ../common/noctalia.nix
