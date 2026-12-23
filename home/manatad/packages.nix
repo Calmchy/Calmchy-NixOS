@@ -10,7 +10,7 @@
     android-studio
 
     # android
-    android-tools
+    # android-tools
 
     # clipboard (lets Claude Code paste screenshots)
     xclip

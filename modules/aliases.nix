@@ -9,8 +9,10 @@
     nixClean = "sudo nix-collect-garbage -d"; # Delete all NixOS gen accept the latest build/gen
     nixClean7D = "sudo nix-collect-garbage --delete-older-than 7d"; # Delete 7 days old NixOS build/gen
 
+    adb = "$HOME/Android/Sdk/platform-tools/adb";
+
     # Terminal aliases
-    cls = "cls";
+    cls = "clear";
     kssh = "kitten ssh";
 
     # USBGuard aliases
