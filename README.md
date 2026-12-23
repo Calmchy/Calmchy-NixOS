@@ -2,11 +2,11 @@
 
 NixOS flake config with a CachyOS (BORE) kernel. Use the `dev` branch.
 
-| User | Role | Desktop Environment | Window Manager | Shell
+| User | Used for | Desktop Environment | Window Manager | Shell |
 |---|---|---|---|---|
-| `manatad` | Developer | XFCE | Umbriel & DriftWM | Noctalia
+| `manatad` | School & development | XFCE | Umbriel & DriftWM | Noctalia |
 | `chyril` | Gaming | LXQt | | |
-| `calmchy` | Tester | | Umbriel & DriftWM | Noctalia 
+| `calmchy` | Testing | | Umbriel & DriftWM | Noctalia |
 
 ## Fresh install
 

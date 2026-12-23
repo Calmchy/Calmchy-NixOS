@@ -7,6 +7,9 @@
 
 {
   programs.umbriel.enable = true;
+  
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   # Binary cache so it isn't compiled locally.
   nix.settings = {
