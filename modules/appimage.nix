@@ -28,6 +28,12 @@ let
       dbus
       openssl
       libglvnd
+
+      # Spotube 6.2.0 (libraries its AppImage doesn't bundle)
+      util-linux.lib   # libmount.so.1
+      pcre2            # libpcre2-8.so.0
+      libebml          # libebml.so.5    } VLC needs both to play
+      libmatroska      # libmatroska.so.7} WebM audio (YouTube)
     ];
   };
 
