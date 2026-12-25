@@ -56,8 +56,6 @@ in
         export PATH="$HOME/.local/bin:$PATH"
 
         eval "$(${pkgs.oh-my-posh}/bin/oh-my-posh init zsh --config "/home/shared/.poshthemes/${poshTheme}.omp.json")"
-
-        fastfetch
       ''
     ];
   };
