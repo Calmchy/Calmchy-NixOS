@@ -7,6 +7,7 @@
     ../common/driftwm.nix
     ../common/noctalia.nix
     ../common/umbriel.nix
+    ../common/zsh.nix
   ];
 
   home = {

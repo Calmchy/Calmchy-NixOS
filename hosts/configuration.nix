@@ -112,6 +112,8 @@
 
   programs.fish.enable = true;
 
+  programs.zsh.enable = true;
+
   programs.dconf.enable = true;
 
   programs.gamemode.enable = true;
@@ -188,7 +190,7 @@
   users.users.calmchy = {
     isNormalUser = true;
     description = "Calmchy";
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "input" "plugdev" "shared" ];
   };
 

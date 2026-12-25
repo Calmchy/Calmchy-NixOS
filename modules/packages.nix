@@ -101,5 +101,6 @@
     libsecret
     gnome-keyring
     seahorse
+    ueberzugpp
   ];
 }
