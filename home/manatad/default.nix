@@ -16,6 +16,7 @@
     ../common/noctalia.nix
     ../common/mpd.nix
     ../common/fdm.nix
+    ../common/zsh.nix
   ];
 
   home = {

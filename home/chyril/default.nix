@@ -8,6 +8,7 @@
     ./lutris.nix
     ./eden-motion.nix
     ../common/fdm.nix
+    ../common/zsh.nix
   ];
 
   home = {

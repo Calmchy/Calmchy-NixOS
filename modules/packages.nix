@@ -9,14 +9,14 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [ "ventoy-gtk3-1.1.18" ];
 
-  programs.fish = {
-    enable = true;
-    interactiveShellInit = ''
-      fish_add_path -g $HOME/.local/bin
-      oh-my-posh init fish --config $HOME/.poshthemes/if_tea.omp.json | source
-      set -g fish_greeting ""
-    '';
-  };
+  # programs.fish = {
+  #   enable = true;
+  #   interactiveShellInit = ''
+  #     fish_add_path -g $HOME/.local/bin
+  #     oh-my-posh init fish --config $HOME/.poshthemes/if_tea.omp.json | source
+  #     set -g fish_greeting ""
+  #   '';
+  # };
 
   environment.systemPackages = with pkgs; [
     # web

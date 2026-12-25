@@ -110,7 +110,7 @@
   services.gvfs.enable = true;
   programs.xfconf.enable = true;
 
-  programs.fish.enable = true;
+  # programs.fish.enable = true;
 
   programs.zsh.enable = true;
 
@@ -171,7 +171,7 @@
   users.users.manatad = {
     isNormalUser = true;
     description = "Dev";
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "docker" "libvirtd" "adb" ];
   };
 
@@ -182,7 +182,7 @@
   users.users.chyril = {
     isNormalUser = true;
     description = "Game";
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "shared" "input" "plugdev" ];
   };
 
