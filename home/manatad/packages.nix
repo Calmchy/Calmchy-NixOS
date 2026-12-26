@@ -6,6 +6,7 @@
     arduino
     # godot_4
     vscodium
+    zed-editor 
     # netbeans
     android-studio
 
