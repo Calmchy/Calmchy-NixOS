@@ -10,6 +10,11 @@
 
     gamescope
 
+    # Steam, for chyril only, with Proton-GE available inside it
+    (steam.override {
+      extraEnv.STEAM_EXTRA_COMPAT_TOOLS_PATHS = "${proton-ge-bin.steamcompattool}";
+    })
+
     # Windows programs outside Lutris
     wineWow64Packages.stagingFull
     winetricks
