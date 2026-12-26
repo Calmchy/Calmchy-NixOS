@@ -55,7 +55,7 @@
         # CachyOS kernel overlay: pinned nixpkgs so the binary cache matches
         ({ pkgs, ... }: {
           nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
-          boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
+          boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
 
           environment.systemPackages = [
             # FDM's download URL is an unversioned "latest" file, so the hash pinned
