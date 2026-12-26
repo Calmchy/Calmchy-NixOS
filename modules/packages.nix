@@ -102,5 +102,6 @@
     gnome-keyring
     seahorse
     ueberzugpp
+    zenity
   ];
 }

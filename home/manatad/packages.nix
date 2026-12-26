@@ -6,7 +6,7 @@
     arduino
     # godot_4
     vscodium
-    zed-editor 
+    zed-editor
     # netbeans
     android-studio
 
@@ -37,6 +37,7 @@
     ]))
 
     # database
+    sqlite
     mariadb.client
     dbeaver-bin
 
