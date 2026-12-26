@@ -1,71 +1,71 @@
-{ config, lib, pkgs, ... }:
+# { config, lib, pkgs, ... }:
 
-let
-  # change this name to switch themes
-  poshTheme = "if_tea";
-in
-{
-  home.packages = with pkgs; [
-    lsd
-  ];
+# let
+#   # change this name to switch themes
+#   poshTheme = "if_tea";
+# in
+# {
+#   home.packages = with pkgs; [
+#     lsd
+#   ];
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autocd = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
+#   programs.zsh = {
+#     enable = true;
+#     enableCompletion = true;
+#     autocd = true;
+#     autosuggestion.enable = true;
+#     syntaxHighlighting.enable = true;
 
-    historySubstringSearch = {
-      enable = true;
-      searchUpKey = [ "^[[A" "^[OA" ];
-      searchDownKey = [ "^[[B" "^[OB" ];
-    };
+#     historySubstringSearch = {
+#       enable = true;
+#       searchUpKey = [ "^[[A" "^[OA" ];
+#       searchDownKey = [ "^[[B" "^[OB" ];
+#     };
 
-    history = {
-      size = 10000;
-      save = 10000;
-      ignoreDups = true;
-      share = true;
-    };
+#     history = {
+#       size = 10000;
+#       save = 10000;
+#       ignoreDups = true;
+#       share = true;
+#     };
 
-    oh-my-zsh = {
-      enable = true;
-      theme = "";                       # Oh My Posh draws the prompt
-      plugins = [ "git" "sudo" ];
-    };
+#     oh-my-zsh = {
+#       enable = true;
+#       theme = "";                       # Oh My Posh draws the prompt
+#       plugins = [ "git" "sudo" ];
+#     };
 
-    shellAliases = {
-      ls = "lsd";
-      l = "lsd -l";
-      la = "lsd -a";
-      lla = "lsd -la";
-      ll = "lsd -la";
-      lt = "lsd --tree";
-      c = "clear";
-      jctl = "journalctl -p 3 -xb";
-    };
+#     shellAliases = {
+#       ls = "lsd";
+#       l = "lsd -l";
+#       la = "lsd -a";
+#       lla = "lsd -la";
+#       ll = "lsd -la";
+#       lt = "lsd --tree";
+#       c = "clear";
+#       jctl = "journalctl -p 3 -xb";
+#     };
 
-    initContent = lib.mkMerge [
-      (lib.mkOrder 850 ''
-        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
-        zstyle ':completion:*' menu no
-        zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd -1 --color=always $realpath'
-      '')
-      ''
-        export PATH="$HOME/.local/bin:$PATH"
+#     initContent = lib.mkMerge [
+#       (lib.mkOrder 850 ''
+#         source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
+#         zstyle ':completion:*' menu no
+#         zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd -1 --color=always $realpath'
+#       '')
+#       ''
+#         export PATH="$HOME/.local/bin:$PATH"
 
-        eval "$(${pkgs.oh-my-posh}/bin/oh-my-posh init zsh --config "/home/shared/.poshthemes/${poshTheme}.omp.json")"
-      ''
-    ];
-  };
+#         eval "$(${pkgs.oh-my-posh}/bin/oh-my-posh init zsh --config "/home/shared/.poshthemes/${poshTheme}.omp.json")"
+#       ''
+#     ];
+#   };
 
-  programs.fzf = {
-    enable = true;
-    enableZshIntegration = true;
-    defaultOptions = [ "--layout=reverse" "--margin=1" "-i" ];
-  };
-}
+#   programs.fzf = {
+#     enable = true;
+#     enableZshIntegration = true;
+#     defaultOptions = [ "--layout=reverse" "--margin=1" "-i" ];
+#   };
+# }
 
 # { config, lib, pkgs, ... }:
 
@@ -147,81 +147,80 @@ in
 #   };
 # }
 
-# { config, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
-# let
-#   agnosterzak = pkgs.fetchurl {
-#     url = "https://raw.githubusercontent.com/zakaziko99/agnosterzak-ohmyzsh-theme/312f93f00b199d6c2506221f8366a7f216023100/agnosterzak.zsh-theme";
-#     hash = "sha256-sDs94aFyCXsM8mldcFwQGLdy/0VDVi5iTJcqnlBw3uI=";
-#   };
+let
+  agnosterzak = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/zakaziko99/agnosterzak-ohmyzsh-theme/312f93f00b199d6c2506221f8366a7f216023100/agnosterzak.zsh-theme";
+    hash = "sha256-sDs94aFyCXsM8mldcFwQGLdy/0VDVi5iTJcqnlBw3uI=";
+  };
 
-#   zshCustom = pkgs.linkFarm "zsh-custom" [
-#     { name = "themes/agnosterzak.zsh-theme"; path = agnosterzak; }
-#   ];
-# in
-# {
-#   home.packages = with pkgs; [
-#     lsd
-#     acpi    # the theme uses it for battery level on laptops
-#   ];
+  zshCustom = pkgs.linkFarm "zsh-custom" [
+    { name = "themes/agnosterzak.zsh-theme"; path = agnosterzak; }
+  ];
+in
+{
+  home.packages = with pkgs; [
+    lsd
+    acpi    # the theme uses it for battery level on laptops
+  ];
 
-#   programs.zsh = {
-#     enable = true;
-#     enableCompletion = true;
-#     autocd = true;
-#     autosuggestion.enable = true;
-#     syntaxHighlighting.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autocd = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
 
-#     historySubstringSearch = {
-#       enable = true;
-#       searchUpKey = [ "^[[A" "^[OA" ];
-#       searchDownKey = [ "^[[B" "^[OB" ];
-#     };
+    historySubstringSearch = {
+      enable = true;
+      searchUpKey = [ "^[[A" "^[OA" ];
+      searchDownKey = [ "^[[B" "^[OB" ];
+    };
 
-#     history = {
-#       size = 10000;
-#       save = 10000;
-#       ignoreDups = true;
-#       share = true;
-#     };
+    history = {
+      size = 10000;
+      save = 10000;
+      ignoreDups = true;
+      share = true;
+    };
 
-#     oh-my-zsh = {
-#       enable = true;
-#       custom = "${zshCustom}";
-#       theme = "agnosterzak";
-#       plugins = [ "git" "sudo" ];
-#     };
+    oh-my-zsh = {
+      enable = true;
+      custom = "${zshCustom}";
+      theme = "agnosterzak";
+      plugins = [ "git" "sudo" ];
+    };
 
-#     shellAliases = {
-#       ls = "lsd";
-#       l = "lsd -l";
-#       la = "lsd -a";
-#       lla = "lsd -la";
-#       ll = "lsd -la";
-#       lt = "lsd --tree";
-#       c = "clear";
-#       jctl = "journalctl -p 3 -xb";
-#     };
+    shellAliases = {
+      ls = "lsd";
+      l = "lsd -l";
+      la = "lsd -a";
+      lla = "lsd -la";
+      ll = "lsd -la";
+      lt = "lsd --tree";
+      c = "clear";
+      jctl = "journalctl -p 3 -xb";
+    };
 
-#     initContent = lib.mkMerge [
-#       (lib.mkOrder 850 ''
-#         source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
-#         zstyle ':completion:*' menu no
-#         zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd -1 --color=always $realpath'
-#       '')
-#       ''
-#         export PATH="$HOME/.local/bin:$PATH"
-#         fastfetch
-#       ''
-#     ];
-#   };
+    initContent = lib.mkMerge [
+      (lib.mkOrder 850 ''
+        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
+        zstyle ':completion:*' menu no
+        zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd -1 --color=always $realpath'
+      '')
+      ''
+        export PATH="$HOME/.local/bin:$PATH"
+      ''
+    ];
+  };
 
-#   programs.fzf = {
-#     enable = true;
-#     enableZshIntegration = true;
-#     defaultOptions = [ "--layout=reverse" "--margin=1" "-i" ];
-#   };
-# }
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    defaultOptions = [ "--layout=reverse" "--margin=1" "-i" ];
+  };
+}
 
 # { config, lib, pkgs, ... }:
 
