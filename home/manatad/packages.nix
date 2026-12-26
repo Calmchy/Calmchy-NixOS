@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -7,6 +7,7 @@
     # godot_4
     vscodium
     zed-editor
+    inputs.rscode.packages.${pkgs.stdenv.hostPlatform.system}.default   # rscode
     # netbeans
     android-studio
 

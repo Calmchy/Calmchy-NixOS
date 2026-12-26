@@ -38,6 +38,12 @@
 
     umbriel.url = "github:noctalia-dev/umbriel";
 
+    # RSCode: VS Code rebuilt in Rust. Its flake wraps the prebuilt release archive.
+    rscode = {
+      url = "git+https://github.com/rokartur/rscode?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Don't add nixpkgs.follows here: it breaks cache hits
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };

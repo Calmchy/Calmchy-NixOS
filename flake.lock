@@ -257,8 +257,30 @@
         "nix-fdm": "nix-fdm",
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
+        "rscode": "rscode",
         "twindesk": "twindesk",
         "umbriel": "umbriel"
+      }
+    },
+    "rscode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798295096,
+        "narHash": "sha256-mYPTI52xIt1FhilqGzJBKCst+Ewxp0fH/JvySPyatpY=",
+        "ref": "refs/heads/main",
+        "rev": "e7cd59beb633a9f3e1971da02543282848f327f4",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/rokartur/rscode"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/rokartur/rscode"
       }
     },
     "systems": {
